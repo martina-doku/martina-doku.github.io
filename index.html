@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Martina Doku | Robotics and spiking neural networks, Tohoku University</title>
+  <meta name="description" content="Martina Doku is a PhD student in the Neurorobotics Lab at Tohoku University, Japan, working on spiking neural networks for robot control.">
+  <meta name="author" content="Martina Doku">
+  <link rel="canonical" href="https://martinadoku.github.io/">
+
+  <!-- Link previews (LinkedIn, X, Slack, messaging apps) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Martina Doku">
+  <meta property="og:description" content="PhD student at Tohoku University working on spiking neural networks for robot control.">
+  <meta property="og:url" content="https://martinadoku.github.io/">
+  <meta property="og:image" content="https://martinadoku.github.io/assets/og-image.jpg">
+  <meta property="profile:first_name" content="Martina">
+  <meta property="profile:last_name" content="Doku">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Tells Google who this page is about and which profiles belong to the same person -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Martina Doku",
+    "url": "https://martinadoku.github.io/",
+    "jobTitle": "PhD student",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Tohoku University",
+      "department": "Robotics Department, Graduate School of Engineering"
+    },
+    "knowsAbout": ["Robotics", "Spiking neural networks", "Neuromorphic computing", "Robot control"],
+    "sameAs": [
+  "https://scholar.google.com/citations?user=fhAgilkAAAAJ",
+  "https://orcid.org/0009-0008-8022-9206",
+  "https://github.com/MartinaDoku2001",
+  "https://www.linkedin.com/in/martina-doku-24b4a923a/"
+]
+  }
+  </script>
+
+  <link rel="preload" href="assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+    /* Literata, self-hosted (SIL Open Font License, see assets/fonts) */
+    @font-face {
+      font-family: "Literata";
+      font-style: normal;
+      font-display: swap;
+      font-weight: 200 900;
+      src: url("assets/fonts/literata-latin-opsz-normal.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "Literata";
+      font-style: italic;
+      font-display: swap;
+      font-weight: 200 900;
+      src: url("assets/fonts/literata-latin-opsz-italic.woff2") format("woff2-variations");
+    }
+
+    :root {
+      --paper: #F1F3F4;
+      --ink: #1C232C;
+      --muted: #5A636D;
+      --accent: #9B2F55;   /* the pink plate, deepened for legibility */
+      --rule: #D3D8DC;
+      --measure: 34rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #161A1F;
+        --ink: #E4E7EA;
+        --muted: #9AA3AD;
+        --accent: #EE93B3;
+        --rule: #2C333B;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Literata", Georgia, "Times New Roman", serif;
+      font-size: 1.125rem;
+      line-height: 1.65;
+      font-optical-sizing: auto;
+    }
+
+    .page {
+      max-width: 62rem;
+      margin: 0 auto;
+      padding: clamp(2.5rem, 7vw, 6rem) clamp(1.25rem, 5vw, 3rem) 3rem;
+      display: grid;
+      grid-template-columns: minmax(0, var(--measure)) minmax(15rem, 21rem);
+      justify-content: space-between;
+      column-gap: clamp(2rem, 6vw, 5rem);
+      row-gap: 2.5rem;
+      align-items: start;
+    }
+
+    h1 {
+      margin: 0 0 0.35em;
+      font-size: clamp(2.6rem, 6vw, 3.9rem);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+
+    .lede {
+      margin: 0 0 1.6em;
+      font-size: 1.3rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    p { margin: 0 0 1.1em; }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .links {
+      list-style: none;
+      margin: 1.8em 0 0;
+      padding: 1.1em 0 0;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4em 1.6em;
+    }
+
+    .status {
+      margin-top: 2.2em;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    figure { margin: 0; }
+
+    .clip video,
+    .clip img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: #2a2e33;
+      border-radius: 3px;
+    }
+
+    figcaption {
+      margin-top: 0.8em;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    figcaption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1em;
+    }
+    figcaption em { color: var(--ink); font-size: 1.05rem; }
+    figcaption .speed { font-size: 0.85rem; }
+
+    footer {
+      grid-column: 1 / -1;
+      padding-top: 1.2em;
+      border-top: 1px solid var(--rule);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .page { grid-template-columns: minmax(0, 1fr); }
+      .clip { max-width: 26rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="intro">
+      <h1>Martina Doku</h1>
+
+      <p class="lede">PhD student in robotics at Tohoku University, working on spiking neural networks for robot control.</p>
+
+      <!-- DRAFT BIO-->
+      <p>I am a PhD student in the Neurorobotics Lab, Robotics Department, Graduate School of Engineering at Tohoku University in Sendai, Japan.</p>
+      <p>My research asks how spiking neural networks can learn to control robots, and how to run them efficiently.</p>
+
+      <ul class="links">
+        <!-- Uncomment and fill in each line once you have the link -->
+        <li><a href="mailto:martina.doku.t7@dc.tohoku.ac.jp">Email</a></li>
+         <li><a href="https://scholar.google.com/citations?user=fhAgilkAAAAJ">Google Scholar</a></li>
+         <li><a href="https://orcid.org/0009-0008-8022-9206">ORCID</a></li> 
+        <li><a href="https://github.com/MartinaDoku2001">GitHub</a></li>
+         <li><a href="https://www.linkedin.com/in/martina-doku-24b4a923a/">LinkedIn</a></li>
+      </ul>
+
+      <p class="status">This site is under construction. Projects, publications and my CV will be added here soon.</p>
+    </section>
+
+    <figure class="clip">
+      <video id="clip" autoplay muted loop playsinline preload="metadata"
+             poster="assets/under-construction.jpg"
+             aria-label="A two-armed robot stacks plates and cups in the lab, then drops the last cup, which rolls off the plates.">
+        <source src="assets/under-construction.mp4" type="video/mp4">
+        <img src="assets/under-construction.jpg" alt="A cup lying on its side next to a stack of plates, after a robot dropped it.">
+      </video>
+      <figcaption><em>This website, currently.</em> <span class="speed">2× speed</span></figcaption>
+    </figure>
+
+    <footer>Martina Doku, Sendai, 2026</footer>
+  </main>
+
+  <script>
+    // Respect reduced-motion settings: show the still frame and let people press play themselves.
+    (function () {
+      var v = document.getElementById("clip");
+      var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      function apply() {
+        if (mq.matches) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }
+        else { v.controls = false; v.play().catch(function () {}); }
+      }
+      apply();
+      if (mq.addEventListener) mq.addEventListener("change", apply);
+    })();
+  </script>
+</body>
+</html>

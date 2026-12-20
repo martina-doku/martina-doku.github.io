@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Martina Doku | Robotics and spiking neural networks, Tohoku University</title>
-<meta name="claude:search" content="Personal academic website of a robotics researcher with publications, projects, CV and contact sections. Light greyscale design with pink accents, opening with a brushed-steel wall carrying the embossed name and a hung portrait photo, above a checkered simulator floor; light follows the cursor across the steel. Similar to a researcher homepage or academic portfolio.">
+<meta name="claude:search" content="Personal academic website of a robotics researcher with publications, projects, CV and contact sections. Light greyscale design with pink accents, opening with a brushed-steel wall carrying the name and a hung portrait (a short clip on first visit that ends on the photo); a Spiking view button turns every image and video into simulated event-camera output, above a checkered simulator floor; light follows the cursor across the steel. Similar to a researcher homepage or academic portfolio.">
 <meta name="description" content="Martina Doku is a PhD student in the Neurorobotics Lab at Tohoku University, Japan, working on spiking neural networks for energy-efficient robot control.">
 <meta name="author" content="Martina Doku">
 <link rel="canonical" href="https://martina-doku.github.io/">
@@ -55,7 +55,7 @@ body{margin:0;color:var(--ink);font:17px/1.6 "Archivo",system-ui,-apple-system,"
 a{color:var(--pink);text-decoration-thickness:1px;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--pinkfill);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-stretch:125%;line-height:1.08;margin:0;font-weight:600;letter-spacing:-.01em}
-h1,h2,.cv .col > h3,.mark,.emboss{font-family:"Tenor Sans","Archivo",system-ui,sans-serif;font-weight:400;font-stretch:100%;letter-spacing:.01em}
+h1,h2,.cv .col > h3,.mark{font-family:"Tenor Sans","Archivo",system-ui,sans-serif;font-weight:400;font-stretch:100%;letter-spacing:.01em}
 .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 .sheet{background:var(--sheet);position:relative;max-width:1184px;margin:0 auto;border-radius:0 0 12px 12px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 24px 60px -40px rgba(20,24,28,.45)}
 .ph{display:grid;place-items:center;text-align:center;padding:12px;font-size:13px;line-height:1.4;color:var(--muted);
@@ -97,11 +97,10 @@ h1,h2,.cv .col > h3,.mark,.emboss{font-family:"Tenor Sans","Archivo",system-ui,s
 .wall .glint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(42vmax circle at var(--lx,82%) var(--ly,8%),rgba(255,255,255,.34),rgba(255,255,255,.08) 45%,transparent 70%);mix-blend-mode:screen}
 :root[data-theme=dark] .wall .glint{opacity:.55}
 .hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(32px,6vw,80px);align-items:end}
-/* raised steel lettering: same metal as the wall, lit from the top right */
-.emboss{font-size:clamp(58px,10vw,136px);line-height:.98;
-  background:linear-gradient(165deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,.1) 40%,rgba(0,0,0,.08) 70%,rgba(255,255,255,.25) 100%),url("assets/steel.jpg") center/cover;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(calc(var(--sx,1)*-1px) calc(var(--sy,1)*-1px) 0 rgba(255,255,255,.95)) drop-shadow(calc(var(--sx,1)*1px) calc(var(--sy,1)*2px) 1px rgba(20,24,28,.35)) drop-shadow(calc(var(--sx,1)*4px) calc(var(--sy,1)*8px) 10px rgba(20,24,28,.22))}
+/* name: flat ink printed on the steel (multiply lets the brushed texture show through) */
+.hero h1{font-size:clamp(44px,6.3vw,88px);white-space:nowrap;line-height:1;letter-spacing:-.015em;color:light-dark(#16191D,#EEF0F2);mix-blend-mode:multiply}
+:root[data-theme=dark] .hero h1{mix-blend-mode:normal}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{mix-blend-mode:normal}}
 .hero .role{margin:26px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.45;max-width:30em;color:light-dark(#1A1E23,#E9ECEF)}
 .cam{position:relative;margin:0;justify-self:end;width:100%}
 .cam .frame{padding:3px;background:url("assets/steel.jpg") 80% 0/900px;border-radius:2px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 22px 40px -18px rgba(20,24,28,.55),0 2px 4px rgba(20,24,28,.25)}
@@ -109,6 +108,26 @@ h1,h2,.cv .col > h3,.mark,.emboss{font-family:"Tenor Sans","Archivo",system-ui,s
 .cam img{display:block}
 .cam figcaption{margin-top:12px;font-size:14px;color:light-dark(#2B3036,#D5D9DD)}
 .cam figcaption b{font-weight:650}
+/* spiking view: the photo as a neuromorphic event camera would record it */
+.cam .frame{position:relative}
+.cam video.hv{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;border-radius:1px;opacity:0;transition:opacity .3s;pointer-events:none}
+.cam video.hv.on{opacity:1}
+.cam canvas.ev{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:1px;opacity:0;transition:opacity .35s;pointer-events:none;background:#0F1113}
+.cam.spiking canvas.ev{opacity:1}
+.cam .meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.cam .meta figcaption{margin:0}
+.evbtn{font:600 13px/1 "Archivo",system-ui,sans-serif;color:#1A1E23;padding:8px 12px;min-height:34px;border:0;border-radius:2px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  background:#D3D7DB url("assets/steel.jpg") 70% 10%/700px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 2px rgba(20,24,28,.22)}
+.evbtn::before{content:"";width:7px;height:7px;border-radius:50%;background:#8E949B;box-shadow:inset 0 1px 1px rgba(0,0,0,.3)}
+.evbtn[aria-pressed=true]{color:#C8175F;box-shadow:inset 0 1px 2px rgba(0,0,0,.25),0 0 0 1px rgba(200,23,95,.35)}
+.evbtn[aria-pressed=true]::before{background:#E94A8A;box-shadow:0 0 6px rgba(233,74,138,.8)}
+.evbtn:focus-visible{outline:2px solid var(--pinkfill);outline-offset:2px}
+.evnote{position:absolute;left:3px;right:3px;bottom:3px;margin:0;padding:36px 14px 12px;font-size:12.5px;line-height:1.45;color:#E6E8EB;
+  background:linear-gradient(180deg,rgba(15,17,19,0),rgba(15,17,19,.92) 42%);border-radius:0 0 1px 1px;opacity:0;transition:opacity .35s;pointer-events:none}
+.cam.spiking .evnote{opacity:1}
+.media,.pmedia{position:relative}
+.media canvas.ev,.pmedia canvas.ev{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);border-radius:6px;opacity:0;transition:opacity .35s;pointer-events:none;background:#0F1113}
+body.spiking .media canvas.ev,body.spiking .pmedia canvas.ev{opacity:1}
 /* the floor: MuJoCo-style checker plane meeting the wall */
 .stage{position:relative;height:clamp(96px,12vw,160px);overflow:hidden;background:linear-gradient(180deg,light-dark(#B9BEC3,#24282C),light-dark(#C9CDD2,#191C1F))}
 .floor{position:absolute;left:-40%;right:-40%;top:0;height:260%;transform-origin:50% 0;transform:perspective(520px) rotateX(70deg);
@@ -125,14 +144,20 @@ h1,h2,.cv .col > h3,.mark,.emboss{font-family:"Tenor Sans","Archivo",system-ui,s
     <div class="glint" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div style="position:relative">
-        <h1 class="emboss">Martina<br>Doku</h1>
+        <h1>Martina Doku</h1>
         <p class="role">PhD student in robotics at Tohoku University, working on spiking neural networks for robot control.</p>
       </div>
       <figure class="cam">
         <div class="frame">
           <img src="assets/martina.jpg" alt="Martina Doku standing with arms crossed next to a two-armed robot in the lab" width="900" height="900">
+          <video class="hv" muted playsinline preload="none" aria-hidden="true"></video>
+          <canvas class="ev" aria-hidden="true"></canvas>
+          <p class="evnote" aria-live="polite">Every image and video on this page is now shown as a neuromorphic event camera records it: only brightness changes, as ON (pink) and OFF (grey) events. This sparse, spike-like input is what spiking neural networks are built for.</p>
         </div>
-        <figcaption><b>Martina Doku</b> (left)</figcaption>
+        <div class="meta">
+          <figcaption><b>Martina Doku</b> (left)</figcaption>
+          <button type="button" class="evbtn" id="b-spike" aria-pressed="false">Spiking view</button>
+        </div>
       </figure>
     </div>
   </div>
@@ -425,11 +450,12 @@ h1,h2,.cv .col > h3,.mark,.emboss{font-family:"Tenor Sans","Archivo",system-ui,s
 :root[data-theme=dark] .foot{background-image:linear-gradient(rgba(14,16,19,.62),rgba(14,16,19,.62)),url("assets/steel.jpg");color:#C9CED3}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .foot{background-image:linear-gradient(rgba(14,16,19,.62),rgba(14,16,19,.62)),url("assets/steel.jpg");color:#C9CED3}}
 .foot .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;padding-top:40px;padding-bottom:32px}
-.foot .emboss{font-size:clamp(30px,4.4vw,48px);line-height:1}
+.foot .fname{font-family:"Tenor Sans","Archivo",sans-serif;font-size:clamp(28px,4vw,44px);line-height:1;letter-spacing:-.01em;color:light-dark(#16191D,#EEF0F2);mix-blend-mode:multiply}
+:root[data-theme=dark] .foot .fname{mix-blend-mode:normal}
 </style>
 <footer class="foot">
   <div class="wrap">
-    <span class="emboss" aria-hidden="true">Martina Doku</span>
+    <span class="fname" aria-hidden="true">Martina Doku</span>
     <span>Sendai, Japan. Last updated December 2026. Visits are counted anonymously, without cookies.</span>
   </div>
 </footer>
@@ -464,8 +490,8 @@ h1,h2,.cv .col > h3,.mark,.emboss{font-family:"Tenor Sans","Archivo",system-ui,s
 
 
   if (!reduce) {
-    /* 2. Light on the steel wall, and the embossed letters answering it */
-    const wall = document.querySelector(".wall"), title = wall.querySelector(".emboss");
+    /* 2. Light on the steel wall follows the pointer */
+    const wall = document.querySelector(".wall");
     let tx = .82, ty = .08, lx = tx, ly = ty, lastMove = -1e9, t0 = performance.now();
     const fine = matchMedia("(pointer: fine)").matches;
     if (fine) wall.addEventListener("pointermove", e => {
@@ -484,13 +510,8 @@ h1,h2,.cv .col > h3,.mark,.emboss{font-family:"Tenor Sans","Archivo",system-ui,s
           tx = .55 + .32 * Math.sin(k * .23); ty = .18 + .14 * Math.sin(k * .31 + 1);
         }
         lx += (tx - lx) * .06; ly += (ty - ly) * .06;
-        const r = wall.getBoundingClientRect(), b = title.getBoundingClientRect();
-        const cx = (b.left + b.width / 2 - r.left) / r.width, cy = (b.top + b.height / 2 - r.top) / r.height;
-        const sx = Math.max(-1.6, Math.min(1.6, (cx - lx) * 3)), sy = Math.max(.4, Math.min(1.6, (cy - ly) * 2.4));
         wall.style.setProperty("--lx", (lx * 100).toFixed(2) + "%");
         wall.style.setProperty("--ly", (ly * 100).toFixed(2) + "%");
-        wall.style.setProperty("--sx", sx.toFixed(3));
-        wall.style.setProperty("--sy", sy.toFixed(3));
       }
       requestAnimationFrame(tick);
     };
@@ -542,6 +563,124 @@ h1,h2,.cv .col > h3,.mark,.emboss{font-family:"Tenor Sans","Archivo",system-ui,s
   /* whether they play with the light on the steel wall */
   const wall = document.querySelector(".wall");
   if (wall) wall.addEventListener("pointermove", () => send("hero-light-interaction"), { once: true });
+}
+</script>
+<script>
+/* Spiking view: every image and video on the page shown as neuromorphic event-camera output.
+   Videos: real ON/OFF events from frame-to-frame log-brightness changes. Images: events from a small simulated camera shift. */
+{
+  const btn = document.getElementById("b-spike"); if (btn) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const heroFig = btn.closest(".cam");
+    const ON = "#FF5C9A", OFF = "#C9CED3", BG = "#0F1113";
+    const hv = heroFig.querySelector("video.hv"), CLIP = "assets/hero.mp4";
+    const toEnd = () => { hv.pause(); if (hv.duration) hv.currentTime = hv.duration; };
+    let seen = false; try { seen = localStorage.getItem("md-intro") === "1"; } catch (e) {}
+    if (!seen && !reduce) {                                  // first visit: the clip plays once, ending in the photo's pose
+      hv.preload = "auto"; hv.src = CLIP;
+      hv.addEventListener("playing", () => { hv.classList.add("on"); try { localStorage.setItem("md-intro", "1"); } catch (e) {} }, { once: true });
+      hv.play().catch(() => {});
+    }
+    const items = [...document.querySelectorAll(".cam .frame img, .media img, .media video, .pmedia img, .pmedia video")].map(el => {
+      let cv = el.parentElement.querySelector("canvas.ev");
+      if (!cv) { cv = document.createElement("canvas"); cv.className = "ev"; cv.setAttribute("aria-hidden", "true"); el.after(cv); }
+      return { el, cv, video: el.tagName === "VIDEO", hero: !!el.closest(".cam"), events: null, visible: false, prev: null, live: null };
+    });
+    const grid = (it) => { const w = 240, h = Math.round(w * (it.cv.clientHeight || 1) / (it.cv.clientWidth || 1)); return [w, Math.max(1, h)]; };
+    const lum = (src, w, h) => {
+      const off = document.createElement("canvas"); off.width = w; off.height = h;
+      const c = off.getContext("2d", { willReadFrequently: true });
+      const sw = src.videoWidth || src.naturalWidth, sh = src.videoHeight || src.naturalHeight;   // cover-crop like object-fit
+      const s = Math.max(w / sw, h / sh), dw = sw * s, dh = sh * s;
+      c.drawImage(src, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      const d = c.getImageData(0, 0, w, h).data, L = new Float32Array(w * h);
+      for (let i = 0; i < w * h; i++) L[i] = Math.log(14 + .299 * d[i * 4] + .587 * d[i * 4 + 1] + .114 * d[i * 4 + 2]);
+      return L;
+    };
+    const prep = (it) => {
+      const dpr = Math.min(2, devicePixelRatio || 1), W = it.cv.clientWidth, H = it.cv.clientHeight;
+      it.cv.width = W * dpr; it.cv.height = H * dpr;
+      const g = it.cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+      return [g, W, H];
+    };
+    const edges = (it, src) => {                             // events from a simulated micro-saccade
+      const [w, h] = grid(it), L = lum(src, w, h), diff = [];
+      for (let y = 1; y < h; y++) for (let x = 2; x < w; x++) diff.push([x, y, L[y * w + x] - L[(y - 1) * w + x - 2]]);
+      const m = diff.map(e => Math.abs(e[2])).sort((a, b) => a - b), th = Math.max(.02, m[Math.floor(m.length * .86)]);
+      const ev = diff.filter(e => Math.abs(e[2]) > th).map(e => [e[0], e[1], e[2] > 0]);
+      for (let i = 0; i < w * h * .004; i++) ev.push([Math.random() * w | 0, Math.random() * h | 0, Math.random() < .5]);
+      for (let i = ev.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [ev[i], ev[j]] = [ev[j], ev[i]]; }
+      it.gw = w; it.gh = h; return ev;
+    };
+    const drawStill = (it, keep) => {
+      let g, W, H;
+      if (keep && it.g) [g, W, H] = [it.g, it.W, it.H]; else [g, W, H] = prep(it);
+      const sx = W / it.gw, sy = H / it.gh, r = Math.max(1, sx * .9);
+      let i = 0; const per = reduce ? it.events.length : Math.ceil(it.events.length / 28);
+      const batch = () => { const end = Math.min(it.events.length, i + per);
+        for (; i < end; i++) { const [x, y, p] = it.events[i]; g.fillStyle = p ? ON : OFF; g.fillRect(x * sx, y * sy, r, r); }
+        if (i < it.events.length && on) requestAnimationFrame(batch); };
+      batch();
+    };
+    const still = (it) => {
+      if (it.events) return drawStill(it);
+      const img = new Image(); img.decoding = "async";
+      img.onload = () => { try { it.events = edges(it, img); if (on) drawStill(it); } catch (e) {} };
+      img.src = it.el.currentSrc || it.el.src;
+    };
+    let on = false, raf = 0, last = 0;
+    const io = new IntersectionObserver(es => es.forEach(e => { const it = items.find(i => i.cv === e.target); if (it) it.visible = e.isIntersecting; }));
+    items.forEach(it => io.observe(it.cv));
+    const heroIt = items.find(it => it.hero);
+    const tick = (now) => {                                  // live event stream for playing videos
+      if (!on) return;
+      if (now - last > 50) {
+        last = now;
+        items.forEach(it => {
+          const src = it.live || (it.video && !reduce ? it.el : null);
+          if (!src || !it.visible || src.readyState < 2) return;
+          const [w, h] = grid(it), L = lum(src, w, h);
+          if (!it.g) [it.g, it.W, it.H] = prep(it);
+          if (!it.outline || now - it.outlineAt > 1500) { it.outline = edges(it, src); it.outlineAt = now; }
+          const g = it.g, sx = it.W / w, sy = it.H / h, r = Math.max(1, sx * .9);
+          g.fillStyle = "rgba(15,17,19,.35)"; g.fillRect(0, 0, it.W, it.H);      // events fade out like a short time window
+          if (it.prev && it.prev.length === L.length) {
+            let mean = 0; for (let k = 0; k < L.length; k++) mean += L[k] - it.prev[k]; mean /= L.length;   // ignore global exposure shifts
+            const smp = []; for (let k = 0; k < L.length; k += 7) smp.push(Math.abs(L[k] - it.prev[k] - mean));
+            smp.sort((u, v) => u - v); const th = Math.max(.08, smp[Math.floor(smp.length * .9)]);           // at most ~10% of pixels fire per frame
+            for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+              const k = y * w + x, d = L[k] - it.prev[k] - mean;
+              if (d > th) { g.fillStyle = ON; g.fillRect(x * sx, y * sy, r, r); }
+              else if (d < -th) { g.fillStyle = OFF; g.fillRect(x * sx, y * sy, r, r); }
+            }
+          }
+          for (let n = 0, o = it.outline, m = Math.ceil(o.length * .12); n < m; n++) {   // sparse flicker keeps the scene readable when little moves
+            const [x, y, p] = o[Math.random() * o.length | 0]; g.fillStyle = p ? ON : OFF; g.fillRect(x * sx, y * sy, r, r); }
+          it.prev = L;
+        });
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    btn.addEventListener("click", () => {
+      on = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", on);
+      document.body.classList.toggle("spiking", on); heroFig.classList.toggle("spiking", on);
+      try {
+        if (on) {
+          items.forEach(it => { if (it.hero && !reduce) {
+              it.g = null; it.prev = null; it.outline = null; it.live = hv;
+              if (!hv.src) { hv.preload = "auto"; hv.src = CLIP; }
+              hv.currentTime = 0; hv.play().catch(() => { it.live = null; still(it); });
+              hv.onended = () => { if (!on || it.live !== hv) return; it.live = null;
+                const fin = () => { if (on) drawStill(it, true); };
+                if (it.events) fin(); else { const img = new Image(); img.onload = () => { it.events = edges(it, img); fin(); }; img.src = it.el.currentSrc || it.el.src; } };
+            } else if (!it.video || reduce) { if (it.video) { it.events = null; if (it.el.readyState >= 2) { it.events = edges(it, it.el); drawStill(it); } } else still(it); } else { it.g = null; it.prev = null; it.outline = null; } });
+          raf = requestAnimationFrame(tick);
+        } else { cancelAnimationFrame(raf); if (heroIt && heroIt.live) { heroIt.live = null; toEnd(); } }
+      } catch (e) { on = false; btn.setAttribute("aria-pressed", false); document.body.classList.remove("spiking"); heroFig.classList.remove("spiking"); }
+      if (window.umami && umami.track) umami.track("spiking-view-toggle", { state: on ? "on" : "off" });
+    });
+  }
 }
 </script>
 </body>

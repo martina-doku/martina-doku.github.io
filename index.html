@@ -1,248 +1,500 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Martina Doku | Robotics and spiking neural networks, Tohoku University</title>
-  <meta name="description" content="Martina Doku is a PhD student in the Neurorobotics Lab at Tohoku University, Japan, working on spiking neural networks for robot control.">
-  <meta name="author" content="Martina Doku">
-  <link rel="canonical" href="https://martinadoku.github.io/">
-
-  <!-- Link previews (LinkedIn, X, Slack, messaging apps) -->
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Martina Doku">
-  <meta property="og:description" content="PhD student at Tohoku University working on spiking neural networks for robot control.">
-  <meta property="og:url" content="https://martinadoku.github.io/">
-  <meta property="og:image" content="https://martinadoku.github.io/assets/og-image.jpg">
-  <meta property="profile:first_name" content="Martina">
-  <meta property="profile:last_name" content="Doku">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="google-site-verification" content="DkSX02uc5DQAMrieMc9YBufcLqINQTXIYxIMQy8_-2U" />
-
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-
-  <!-- Tells Google who this page is about and which profiles belong to the same person -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Martina Doku",
-    "url": "https://martinadoku.github.io/",
-    "jobTitle": "PhD student",
-    "affiliation": {
-      "@type": "CollegeOrUniversity",
-      "name": "Tohoku University",
-      "department": "Robotics Department, Graduate School of Engineering"
-    },
-    "knowsAbout": ["Robotics", "Spiking neural networks", "Neuromorphic computing", "Robot control"],
-    "sameAs": [
-  "https://scholar.google.com/citations?user=fhAgilkAAAAJ",
-  "https://orcid.org/0009-0008-8022-9206",
-  "https://github.com/MartinaDoku2001",
-  "https://www.linkedin.com/in/martina-doku-24b4a923a/"
-]
-  }
-  </script>
-
-  <link rel="preload" href="assets/fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-
-  <style>
-    /* Literata, self-hosted (SIL Open Font License, see assets/fonts) */
-    @font-face {
-      font-family: "Literata";
-      font-style: normal;
-      font-display: swap;
-      font-weight: 200 900;
-      src: url("assets/fonts/literata-latin-opsz-normal.woff2") format("woff2-variations");
-    }
-    @font-face {
-      font-family: "Literata";
-      font-style: italic;
-      font-display: swap;
-      font-weight: 200 900;
-      src: url("assets/fonts/literata-latin-opsz-italic.woff2") format("woff2-variations");
-    }
-
-    :root {
-      --paper: #F1F3F4;
-      --ink: #1C232C;
-      --muted: #5A636D;
-      --accent: #9B2F55;   /* the pink plate, deepened for legibility */
-      --rule: #D3D8DC;
-      --measure: 34rem;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #161A1F;
-        --ink: #E4E7EA;
-        --muted: #9AA3AD;
-        --accent: #EE93B3;
-        --rule: #2C333B;
-      }
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html { -webkit-text-size-adjust: 100%; }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: "Literata", Georgia, "Times New Roman", serif;
-      font-size: 1.125rem;
-      line-height: 1.65;
-      font-optical-sizing: auto;
-    }
-
-    .page {
-      max-width: 62rem;
-      margin: 0 auto;
-      padding: clamp(2.5rem, 7vw, 6rem) clamp(1.25rem, 5vw, 3rem) 3rem;
-      display: grid;
-      grid-template-columns: minmax(0, var(--measure)) minmax(15rem, 21rem);
-      justify-content: space-between;
-      column-gap: clamp(2rem, 6vw, 5rem);
-      row-gap: 2.5rem;
-      align-items: start;
-    }
-
-    h1 {
-      margin: 0 0 0.35em;
-      font-size: clamp(2.6rem, 6vw, 3.9rem);
-      font-weight: 500;
-      line-height: 1.02;
-      letter-spacing: -0.02em;
-    }
-
-    .lede {
-      margin: 0 0 1.6em;
-      font-size: 1.3rem;
-      line-height: 1.45;
-      color: var(--ink);
-    }
-
-    p { margin: 0 0 1.1em; }
-
-    a {
-      color: var(--accent);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.18em;
-    }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-      border-radius: 2px;
-    }
-
-    .links {
-      list-style: none;
-      margin: 1.8em 0 0;
-      padding: 1.1em 0 0;
-      border-top: 1px solid var(--rule);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4em 1.6em;
-    }
-
-    .status {
-      margin-top: 2.2em;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    figure { margin: 0; }
-
-    .clip video,
-    .clip img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      background: #2a2e33;
-      border-radius: 3px;
-    }
-
-    figcaption {
-      margin-top: 0.8em;
-      font-size: 0.95rem;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-    figcaption {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1em;
-    }
-    figcaption em { color: var(--ink); font-size: 1.05rem; }
-    figcaption .speed { font-size: 0.85rem; }
-
-    footer {
-      grid-column: 1 / -1;
-      padding-top: 1.2em;
-      border-top: 1px solid var(--rule);
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    @media (max-width: 760px) {
-      .page { grid-template-columns: minmax(0, 1fr); }
-      .clip { max-width: 26rem; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martina Doku | Robotics and spiking neural networks, Tohoku University</title>
+<meta name="claude:search" content="Personal academic website of a robotics researcher with publications, projects, CV and contact sections. Light greyscale design with pink accents, opening with a brushed-steel wall carrying the embossed name and a hung portrait photo, above a checkered simulator floor; light follows the cursor across the steel. Similar to a researcher homepage or academic portfolio.">
+<meta name="description" content="Martina Doku is a PhD student in the Neurorobotics Lab at Tohoku University, Japan, working on spiking neural networks for energy-efficient robot control.">
+<meta name="author" content="Martina Doku">
+<link rel="canonical" href="https://martina-doku.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Martina Doku">
+<meta property="og:description" content="PhD student at Tohoku University working on spiking neural networks for robot control.">
+<meta property="og:url" content="https://martina-doku.github.io/">
+<meta property="og:image" content="https://martina-doku.github.io/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Martina Doku",
+  "url": "https://martina-doku.github.io/",
+  "jobTitle": "PhD student",
+  "affiliation": {"@type": "CollegeOrUniversity", "name": "Tohoku University", "department": "Robotics Department, Graduate School of Engineering"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "Sapienza University of Rome"},
+  "knowsAbout": ["Spiking neural networks", "Energy-efficient robot control", "Neuromorphic computing", "Robot learning", "Physical AI"],
+  "sameAs": [
+    "https://scholar.google.com/citations?user=fhAgilkAAAAJ",
+    "https://orcid.org/0009-0008-8022-9206",
+    "https://github.com/MartinaDoku2001",
+    "https://www.linkedin.com/in/martina-doku-24b4a923a/"
+  ]
+}
+</script>
+<link rel="preload" href="assets/fonts/tenor-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Design: brushed steel + simulator greys (MuJoCo-style checker) + one pink. Tenor Sans for the name and headings, Archivo for reading. */
+@font-face{font-family:"Tenor Sans";font-style:normal;font-display:swap;font-weight:400;src:url("assets/fonts/tenor-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2-variations")}
+:root{color-scheme:light dark;
+  --ground:light-dark(#E7E9EC,#15171A);--tile:light-dark(#DFE2E6,#1A1D21);
+  --sheet:light-dark(#FFFFFF,#1F2226);--ink:light-dark(#15181C,#ECEEF0);--muted:light-dark(#555B63,#A2A8B0);
+  --line:light-dark(#D9DCE0,#33373D);--pink:light-dark(#C8175F,#FF7DB0);--pinkfill:light-dark(#E94A8A,#FF7DB0);
+  --chrome:linear-gradient(90deg,#8E949B 0%,#F4F5F7 18%,#A9AEB5 38%,#FFFFFF 52%,#7D838A 70%,#E3E6E9 86%,#9AA0A7 100%);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.6 "Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-stretch:100%;overflow-x:clip;
+  background-color:var(--ground);background-image:conic-gradient(var(--tile) 25%,transparent 0 50%,var(--tile) 0 75%,transparent 0);background-size:56px 56px}
+a{color:var(--pink);text-decoration-thickness:1px;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pinkfill);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-stretch:125%;line-height:1.08;margin:0;font-weight:600;letter-spacing:-.01em}
+h1,h2,.cv .col > h3,.mark,.emboss{font-family:"Tenor Sans","Archivo",system-ui,sans-serif;font-weight:400;font-stretch:100%;letter-spacing:.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.sheet{background:var(--sheet);position:relative;max-width:1184px;margin:0 auto;border-radius:0 0 12px 12px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 24px 60px -40px rgba(20,24,28,.45)}
+.ph{display:grid;place-items:center;text-align:center;padding:12px;font-size:13px;line-height:1.4;color:var(--muted);
+  background:repeating-linear-gradient(135deg,light-dark(#EEF0F2,#24282D) 0 10px,light-dark(#E6E9EC,#202328) 10px 20px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <main class="page">
-    <section class="intro">
-      <h1>Martina Doku</h1>
 
-      <p class="lede">PhD student in robotics at Tohoku University, working on spiking neural networks for robot control.</p>
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--sheet) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.mark{color:var(--ink);text-decoration:none;font-size:17px;white-space:nowrap}
+.top nav{position:relative;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.top nav .ind{position:absolute;bottom:6px;left:0;height:2px;width:0;background:var(--pinkfill);border-radius:2px;opacity:0;transition:transform .35s cubic-bezier(.2,.7,.2,1),width .35s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.top nav a[aria-current]{color:var(--pink)}
+.top nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:4px}
+.top nav a:hover{background:var(--ground);color:var(--pink)}
+@media (max-width:560px){.mark{display:none}.top nav{justify-content:flex-start;margin-left:-8px}.top nav a{padding:10px 8px;font-size:14px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#">Martina Doku</a>
+    <nav aria-label="Sections">
+      <a href="#publications">Publications</a>
+      <a href="#projects">Projects</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+      <span class="ind" aria-hidden="true"></span>
+    </nav>
+  </div>
+</header>
 
-      <!-- DRAFT BIO-->
-      <p>I am a PhD student in the Neurorobotics Lab, Robotics Department, Graduate School of Engineering at Tohoku University in Sendai, Japan.</p>
-      <p>My research asks how spiking neural networks can learn to control robots, and how to run them efficiently.</p>
+<style>
+.hero{position:relative;color:#1A1E23}
+.wall{position:relative;background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.06)),url("assets/steel.jpg") center/cover #C9CDD2;padding:clamp(48px,8vw,110px) 0 clamp(40px,6vw,80px);box-shadow:inset 0 -18px 30px -24px rgba(0,0,0,.45)}
+:root[data-theme=dark] .wall{background-image:linear-gradient(rgba(14,16,19,.62),rgba(14,16,19,.62)),url("assets/steel.jpg")}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .wall{background-image:linear-gradient(rgba(14,16,19,.62),rgba(14,16,19,.62)),url("assets/steel.jpg")}}
+.wall .glint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(42vmax circle at var(--lx,82%) var(--ly,8%),rgba(255,255,255,.34),rgba(255,255,255,.08) 45%,transparent 70%);mix-blend-mode:screen}
+:root[data-theme=dark] .wall .glint{opacity:.55}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(32px,6vw,80px);align-items:end}
+/* raised steel lettering: same metal as the wall, lit from the top right */
+.emboss{font-size:clamp(58px,10vw,136px);line-height:.98;
+  background:linear-gradient(165deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,.1) 40%,rgba(0,0,0,.08) 70%,rgba(255,255,255,.25) 100%),url("assets/steel.jpg") center/cover;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(calc(var(--sx,1)*-1px) calc(var(--sy,1)*-1px) 0 rgba(255,255,255,.95)) drop-shadow(calc(var(--sx,1)*1px) calc(var(--sy,1)*2px) 1px rgba(20,24,28,.35)) drop-shadow(calc(var(--sx,1)*4px) calc(var(--sy,1)*8px) 10px rgba(20,24,28,.22))}
+.hero .role{margin:26px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.45;max-width:30em;color:light-dark(#1A1E23,#E9ECEF)}
+.cam{position:relative;margin:0;justify-self:end;width:100%}
+.cam .frame{padding:3px;background:url("assets/steel.jpg") 80% 0/900px;border-radius:2px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 22px 40px -18px rgba(20,24,28,.55),0 2px 4px rgba(20,24,28,.25)}
+.cam .ph,.cam img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:1px}
+.cam img{display:block}
+.cam figcaption{margin-top:12px;font-size:14px;color:light-dark(#2B3036,#D5D9DD)}
+.cam figcaption b{font-weight:650}
+/* the floor: MuJoCo-style checker plane meeting the wall */
+.stage{position:relative;height:clamp(96px,12vw,160px);overflow:hidden;background:linear-gradient(180deg,light-dark(#B9BEC3,#24282C),light-dark(#C9CDD2,#191C1F))}
+.floor{position:absolute;left:-40%;right:-40%;top:0;height:260%;transform-origin:50% 0;transform:perspective(520px) rotateX(70deg);
+  background-image:
+    linear-gradient(light-dark(rgba(255,255,255,.4),rgba(255,255,255,.10)) 1px,transparent 1px),
+    linear-gradient(90deg,light-dark(rgba(255,255,255,.4),rgba(255,255,255,.10)) 1px,transparent 1px),
+    conic-gradient(light-dark(#BDC2C7,#2C3035) 25%,light-dark(#ABB1B7,#22262A) 0 50%,light-dark(#BDC2C7,#2C3035) 0 75%,light-dark(#ABB1B7,#22262A) 0);
+  background-size:64px 64px}
+.stage::after{content:"";position:absolute;inset:0 0 auto;height:40%;background:linear-gradient(180deg,rgba(20,24,28,.28),transparent)}
+@media (max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr)}.cam{justify-self:start;max-width:340px}}
+</style>
+<section class="hero">
+  <div class="wall">
+    <div class="glint" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div style="position:relative">
+        <h1 class="emboss">Martina<br>Doku</h1>
+        <p class="role">PhD student in robotics at Tohoku University, working on spiking neural networks for robot control.</p>
+      </div>
+      <figure class="cam">
+        <div class="frame">
+          <img src="assets/martina.jpg" alt="Martina Doku standing with arms crossed next to a two-armed robot in the lab" width="900" height="900">
+        </div>
+        <figcaption><b>Martina Doku</b> (left)</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="stage" aria-label="A checkered floor in front of the steel wall, like a physics simulator scene.">
+    <div class="floor"></div>
+  </div>
+</section>
 
-      <ul class="links">
-        <!-- Uncomment and fill in each line once you have the link -->
-        <li><a href="mailto:martina.doku.t7@dc.tohoku.ac.jp">Email</a></li>
-         <li><a href="https://scholar.google.com/citations?user=fhAgilkAAAAJ">Google Scholar</a></li>
-         <li><a href="https://orcid.org/0009-0008-8022-9206">ORCID</a></li> 
-        <li><a href="https://github.com/MartinaDoku2001">GitHub</a></li>
-         <li><a href="https://www.linkedin.com/in/martina-doku-24b4a923a/">LinkedIn</a></li>
+<style>
+.sec{padding:clamp(44px,6vw,72px) 0}
+.sec + .sec{border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:28px}
+.sec h2{font-size:clamp(34px,4.6vw,52px);font-weight:400}
+.sec h2::after{content:"";display:block;width:44px;height:3px;margin-top:14px;background:var(--pinkfill);border-radius:2px}
+.aside{font-size:15px;color:var(--muted)}
+.col{max-width:820px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.tags a{transition:background-position .5s ease,color .2s}
+.tags a:hover{color:var(--pink);background-position:20% 60%}
+.tags a{display:inline-block}
+</style>
+<main class="sheet">
+
+<style>
+.about{padding:clamp(40px,5vw,60px) 0;display:grid}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px clamp(32px,6vw,80px);align-items:start}
+.about p{margin:0;font-size:19px;line-height:1.6;max-width:36em}
+.plates{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.plates li,.tags a{font-size:13px;font-weight:600;padding:6px 11px;border-radius:2px;color:#1A1E23;text-decoration:none;
+  background:#D3D7DB url("assets/steel.jpg") 70% 10%/700px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 2px rgba(20,24,28,.22)}
+.quick{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:0;list-style:none;font-size:15px}
+@media (max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about">
+  <div class="wrap">
+    <p>I am a PhD student in the Neurorobotics Lab, Robotics Department, Graduate School of Engineering at Tohoku University in Sendai, Japan. My research asks how spiking neural networks can learn to control robots, and how to run them efficiently.</p>
+    <div>
+      <ul class="plates" aria-label="Research interests">
+        <li>Spiking neural networks</li><li>Energy-efficient robot control</li><li>Neuromorphic computing</li><li>Robot learning</li><li>Physical AI</li>
       </ul>
+      <ul class="quick">
+        <li><a href="https://scholar.google.com/citations?user=fhAgilkAAAAJ">Google Scholar</a></li>
+        <li><a href="https://github.com/MartinaDoku2001">GitHub</a></li>
+        <li><a href="assets/cv-martina-doku.pdf">CV</a></li>
+        <li><a href="#contact">Email</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-      <p class="status">This site is under construction. Projects, publications and my CV will be added here soon.</p>
-    </section>
+<style>
+.pub{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px 32px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
+.pmedia{border-radius:8px;padding:2px;background:var(--chrome);overflow:hidden}
+.pmedia img,.pmedia video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:#fff;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pub:hover .pmedia img,.pub:hover .pmedia video{transform:scale(1.025)}
+.pub p.credit{margin:6px 0 0;font-size:13px;color:var(--muted)}
+#publications .col{max-width:none}
+.pub:last-child{border-bottom:1px solid var(--line)}
+.yr{margin:0 0 4px;font-weight:600;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pub h3{font-stretch:100%;font-size:18px;line-height:1.35;font-weight:650;letter-spacing:0}
+.who{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.who b{color:var(--ink);font-weight:650}
+.venue{margin:2px 0 0;font-size:15px;color:var(--muted)}
+.venue i{color:var(--ink)}
+@media (max-width:640px){.pub{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="publications" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Publications</h2>
+      <span class="aside">Full list on <a href="https://scholar.google.com/citations?user=fhAgilkAAAAJ">Google Scholar</a></span>
+    </div>
+    <div class="col">
+      <article class="pub">
+        <div class="pmedia"><video src="assets/pubs/frontiers-franka.mp4" poster="assets/pubs/frontiers-franka.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Franka robot arm pushing a red ball, commanded by EEG decoded by a spiking neural network, with the EEG stream on a monitor beside it"></video></div>
+        <div>
+          <p class="yr">2026</p>
+          <h3>Noise resilience in brain decoding driven by spiking neural networks for responsive robot control</h3>
+          <p class="who"><b>M. Doku</b>, M. Hayashibe, A. De Luca</p>
+          <p class="venue"><i>Frontiers in Neurorobotics</i>, vol. 20, 1931325</p>
+          <ul class="tags"><li><a href="https://doi.org/10.3389/fnbot.2026.1931325">DOI</a></li></ul>
+        </div>
+      </article>
+      <article class="pub">
+        <div class="pmedia"><img src="assets/pubs/rcgan.jpg" alt="Architecture of the Riemannian conditional GAN: an LSTM generator and a convolutional discriminator, with a loss on real and generated SPD covariance matrices" loading="lazy" width="800" height="500"></div>
+        <div>
+          <p class="yr">2026</p>
+          <h3>Structure-preserving EEG augmentation via Riemannian conditional generative adversarial networks</h3>
+          <p class="who"><b>M. Doku</b>, I. E. Tibermacine, S. Russo, A. Rabehi, M. Habib, C. Napoli</p>
+          <p class="venue"><i>IEEE Access</i>, vol. 14, pp. 25181–25192</p>
+          <p class="credit">Graphical abstract of the paper (CC BY 4.0).</p>
+          <ul class="tags">
+            <li><a href="https://doi.org/10.1109/ACCESS.2026.3663245">DOI</a></li>
+            <li><a href="https://iris.uniroma1.it/retrieve/8aa5ae9b-ac16-4a46-b3ae-78344cdc9a79/Doku_Structure-Preserving-EEG__2026.pdf">PDF</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="pub">
+        <div class="pmedia"><img src="assets/pubs/synil-curves.jpg" alt="Learning curves on Robomimic Can and Square tasks, where SynIL reaches higher success rates than BC and IQL" loading="lazy" width="800" height="500"></div>
+        <div>
+          <p class="yr">2026</p>
+          <h3>SynIL: Leveraging synergy for offline imitation learning from imperfect demonstration datasets</h3>
+          <p class="who">Y. Tanaka, K. Kutsuzawa, <b>M. Doku</b>, D. Owaki, M. Hayashibe</p>
+          <p class="venue"><i>arXiv preprint</i> arXiv:2609.38225</p>
+          <p class="credit">Learning curves from Figure 4 of the paper.</p>
+          <ul class="tags"><li><a href="https://arxiv.org/abs/2609.38225">arXiv</a></li></ul>
+        </div>
+      </article>
+      <!-- To add a paper: copy one <article class="pub"> block above and edit it (its figure goes in assets/pubs/, 16:10). Newest first. -->
+    </div>
+  </div>
+</section>
 
-    <figure class="clip">
-      <video id="clip" autoplay muted loop playsinline preload="metadata"
-             poster="assets/under-construction.jpg"
-             aria-label="A two-armed robot stacks plates and cups in the lab, then drops the last cup, which rolls off the plates.">
-        <source src="assets/under-construction.mp4" type="video/mp4">
-        <img src="assets/under-construction.jpg" alt="A cup lying on its side next to a stack of plates, after a robot dropped it.">
-      </video>
-      <figcaption><em>This website, currently.</em> <span class="speed">2× speed</span></figcaption>
-    </figure>
+<style>
+.projects{display:grid;gap:0}
+.proj{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 32px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.media{border-radius:8px;padding:2px;background:var(--chrome);overflow:hidden}
+.media > *{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .media > *{transform:scale(1.025)}
+.media img,.media video{display:block}.media .ph,.media img,.media video{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px}
+.area{margin:0 0 4px;font-size:14px;color:var(--pink);font-weight:600}
+.proj h3{font-stretch:100%;font-size:20px;line-height:1.3;font-weight:650;letter-spacing:0}
+.proj p.d{margin:8px 0 0;color:var(--muted);max-width:40em}
+.proj p.credit{margin:6px 0 0;font-size:13px;color:var(--muted)}
+@media (max-width:640px){.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="sec-head"><h2>Projects</h2></div>
+    <!-- MEDIA: in each project, replace <div class="ph">…</div> with
+         <video src="assets/projects/NAME.mp4" autoplay muted loop playsinline></video>
+         or <img src="assets/projects/NAME.jpg" alt="short description">  (16:10 works best) -->
+    <div class="projects">
+      <article class="proj">
+        <div class="media"><img src="assets/projects/synil.jpg" alt="Scatter plots showing synergy-based rewards closely tracking the true rewards on two D4RL datasets" loading="lazy" width="800" height="500"></div>
+        <div>
+          <p class="area">Robot learning</p>
+          <h3>SynIL: synergy-based offline imitation learning</h3>
+          <p class="d">Using motor synergies to rate the quality of mixed-skill demonstrations without labels, and turning those ratings into rewards for offline reinforcement learning.</p>
+          <p class="credit">Plots from Figure 2 of the paper.</p>
+          <ul class="tags"><li><a href="https://arxiv.org/abs/2609.38225">arXiv</a></li></ul>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="media"><img src="assets/projects/tiagocare.jpg" alt="TIAGo robot in a simulated hospital waiting room, with patients, a visitor and a reception desk" loading="lazy" width="800" height="500"></div>
+        <div>
+          <p class="area">Human-robot interaction</p>
+          <h3>TiagoCare: an emotion-aware robotic system</h3>
+          <p class="d">A ROS system for affect-aware interaction: emotion recognition from face, voice and pose, reasoning over a knowledge graph, and robot behaviour adapted to the person.</p>
+          <ul class="tags"><li><a href="https://github.com/MartinaDoku2001/TiagoCare">Code</a></li></ul>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="media"><video src="assets/projects/idb-rrt.mp4" poster="assets/projects/idb-rrt.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Planar mobile manipulator following an optimised trajectory around a U-shaped obstacle to its goal, at 2x speed"></video></div>
+        <div>
+          <p class="area">Motion planning</p>
+          <h3>Sampling-based kinodynamic motion planning</h3>
+          <p class="d">A reimplementation of iDb-RRT (Ortiz-Haro et al.) for a planar mobile manipulator.</p>
+          <ul class="tags"><li><a href="https://github.com/DIAG-Robotics-Lab/AMR24-FP10-iDbRRT">Code</a></li></ul>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="media"><video src="assets/projects/ros2-navigation.mp4" poster="assets/projects/ros2-navigation.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Mobile robot moving through a building map with live laser scans and position readout"></video></div>
+        <div>
+          <p class="area">Navigation</p>
+          <h3>Mobile robot control with ROS2</h3>
+          <p class="d">Control of a mobile robot with live visualisation of the map, laser scans and localisation particles.</p>
+          <ul class="tags"><li><a href="https://github.com/MartinaDoku2001/robot-programming-project">Code</a></li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <footer>Martina Doku, Sendai, 2026</footer>
-  </main>
 
-  <script>
-    // Respect reduced-motion settings: show the still frame and let people press play themselves.
-    (function () {
-      var v = document.getElementById("clip");
-      var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-      function apply() {
-        if (mq.matches) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }
-        else { v.controls = false; v.play().catch(function () {}); }
+
+<style>
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;
+  color:light-dark(#fff,#15181C);background:var(--pinkfill);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.btn:hover{filter:brightness(1.06)}
+.cv h3{font-size:20px;margin:36px 0 6px}
+.cv .col > h3:first-child{margin-top:4px}
+.row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.when{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.what b{font-weight:650}
+.what p{margin:2px 0 0;font-size:15px;color:var(--muted)}
+.skills .when{color:var(--ink);font-weight:600}
+@media (max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec cv" id="cv">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>CV</h2>
+      <a class="btn" href="assets/cv-martina-doku.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg>Download CV (PDF)</a>
+    </div>
+    <div class="col">
+      <h3>Education</h3>
+      <div class="row"><div class="when">Apr 2026 – present</div>
+        <div class="what"><b>PhD in Robotics</b>, Tohoku University, Japan
+          <p>Neurorobotics Lab, Graduate School of Engineering. Supervisor: Prof. Mitsuhiro Hayashibe. Topic: spiking neural networks for energy-efficient robot control.</p></div></div>
+      <div class="row"><div class="when">Sep 2023 – Oct 2025</div>
+        <div class="what"><b>M.Sc. in Artificial Intelligence and Robotics</b>, Sapienza University of Rome, Italy
+          <p>110/110 cum laude. Thesis: Noise resilience in spiking neural networks for responsive brain-guided robot control. Advisors: Prof. Alessandro De Luca (Sapienza), Prof. Mitsuhiro Hayashibe (Tohoku).</p></div></div>
+      <div class="row"><div class="when">Sep 2020 – Jul 2023</div>
+        <div class="what"><b>B.Sc. in Applied Computer Science and Artificial Intelligence</b>, Sapienza University of Rome, Italy
+          <p>110/110 cum laude. Thesis: Denoising of EEG signals using deep learning.</p></div></div>
+
+      <h3>Research experience</h3>
+      <div class="row"><div class="when">Apr 2026 – present</div>
+        <div class="what"><b>Doctoral researcher</b>, Neurorobotics Lab, Tohoku University
+          <p>Spiking neural networks for energy-efficient robot learning and control, with real-robot experiments.</p></div></div>
+
+      <h3>Teaching and mentoring</h3>
+      <div class="row"><div class="when">Oct 2026 – present</div>
+        <div class="what"><b>Undergraduate mentor</b>, Neurorobotics Lab, Tohoku University
+          <p>Supervising two undergraduate students on synergy-based reinforcement learning for dexterous manipulation.</p></div></div>
+      <div class="row"><div class="when">Mar – Dec 2024</div>
+        <div class="what"><b>Teaching assistant, Databases</b>, Sapienza University of Rome
+          <p>Lab sessions, exercise classes and exam supervision.</p></div></div>
+
+      <h3>Awards and funding</h3>
+      <div class="row"><div class="when">2026 – present</div>
+        <div class="what"><b>NEXT Generation AI Scholarship</b>, Tohoku University
+          <p>Doctoral scholarship.</p></div></div>
+      <div class="row"><div class="when">2020 – 2023</div>
+        <div class="what"><b>Honors Program and "Studente meritevole"</b>, Sapienza University of Rome
+          <p>Excellence program and outstanding-student recognition during the B.Sc.</p></div></div>
+
+      <h3>Programs and summer schools</h3>
+      <div class="row"><div class="when">2024</div>
+        <div class="what"><b>TESP 2024 Robotics Program</b>, Tohoku University
+          <p>Short-term research stay in the Neurorobotics Lab.</p></div></div>
+      <div class="row"><div class="when">2023</div>
+        <div class="what"><b>Google BUCA 2023 Summer School</b>
+          <p>Billion User Cloud Application: challenges of large-scale cloud applications.</p></div></div>
+
+      <h3>Skills</h3>
+      <div class="skills">
+        <div class="row"><div class="when">Spiking networks</div><div class="what">Norse, PyTorch; SNN-based EEG decoding and robot control</div></div>
+        <div class="row"><div class="when">Robotics</div><div class="what">ROS2, MuJoCo, Isaac Gym, Gazebo, CoppeliaSim, OMPL</div></div>
+        <div class="row"><div class="when">Machine learning</div><div class="what">PyTorch, TensorFlow, Keras, scikit-learn</div></div>
+        <div class="row"><div class="when">Programming</div><div class="what">Python, C/C++, MATLAB, Java, Docker, Git, Linux</div></div>
+        <div class="row"><div class="when">Languages</div><div class="what">Italian (native), English C1 (TOEFL iBT 107), Japanese (beginner)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.big{margin:0;font-size:clamp(20px,2.4vw,26px);font-stretch:112%;font-weight:600;overflow-wrap:anywhere}
+.label{font-size:15px;color:var(--muted);margin:0 0 6px}
+.addr{margin:0;font-style:normal;line-height:1.55}
+.profiles{list-style:none;margin:0;padding:0}
+.profiles li{border-bottom:1px solid var(--line)}
+.profiles li:first-child{border-top:1px solid var(--line)}
+.profiles a{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;color:var(--ink);text-decoration:none}
+.profiles a span{color:var(--muted);font-size:14px}
+.profiles a:hover{color:var(--pink)}
+@media (max-width:720px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head"><h2>Contact</h2></div>
+    <div class="contact-grid">
+      <div>
+        <p class="label">Email</p>
+        <p class="big"><a href="mailto:martina.doku.t7@dc.tohoku.ac.jp">martina.doku.t7@dc.tohoku.ac.jp</a></p>
+        <p class="label" style="margin-top:28px">Office</p>
+        <address class="addr">Neurorobotics Lab<br>Graduate School of Engineering<br>Tohoku University<br>Sendai, Japan</address>
+      </div>
+      <div>
+        <p class="label">Profiles</p>
+        <ul class="profiles">
+          <li><a href="https://scholar.google.com/citations?user=fhAgilkAAAAJ">Google Scholar <span>publications</span></a></li>
+          <li><a href="https://orcid.org/0009-0008-8022-9206">ORCID <span>0009-0008-8022-9206</span></a></li>
+          <li><a href="https://github.com/MartinaDoku2001">GitHub <span>MartinaDoku2001</span></a></li>
+          <li><a href="https://www.linkedin.com/in/martina-doku-24b4a923a/">LinkedIn <span>martina-doku</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<style>
+.foot{margin-top:56px;background:#C9CDD2 url("assets/steel.jpg") center 70%/cover;color:#2B3036;font-size:14px}
+:root[data-theme=dark] .foot{background-image:linear-gradient(rgba(14,16,19,.62),rgba(14,16,19,.62)),url("assets/steel.jpg");color:#C9CED3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .foot{background-image:linear-gradient(rgba(14,16,19,.62),rgba(14,16,19,.62)),url("assets/steel.jpg");color:#C9CED3}}
+.foot .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;padding-top:40px;padding-bottom:32px}
+.foot .emboss{font-size:clamp(30px,4.4vw,48px);line-height:1}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <span class="emboss" aria-hidden="true">Martina Doku</span>
+    <span>Sendai, Japan. Last updated December 2026</span>
+  </div>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) document.querySelectorAll(".media video, .pmedia video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+  const root = document.documentElement;
+
+  /* 1. Section marker in the menu */
+  const nav = document.querySelector(".top nav"), ind = nav.querySelector(".ind");
+  const links = [...nav.querySelectorAll("a")];
+  const mark = (a) => {
+    links.forEach(l => l.removeAttribute("aria-current"));
+    if (!a) { ind.style.opacity = 0; return; }
+    a.setAttribute("aria-current", "true");
+    const r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    ind.style.width = (r.width - 24) + "px";
+    ind.style.transform = `translateX(${r.left - n.left + 12}px)`;
+    ind.style.opacity = 1;
+  };
+  const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const seen = new Map();
+  const so = new IntersectionObserver(es => {
+    es.forEach(e => seen.set(e.target, e.isIntersecting));
+    const i = secs.findIndex(s => seen.get(s));
+    mark(i >= 0 ? links[i] : null);
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  secs.forEach(s => s && so.observe(s));
+  addEventListener("resize", () => mark(nav.querySelector("a[aria-current]")));
+
+
+  if (!reduce) {
+    /* 2. Light on the steel wall, and the embossed letters answering it */
+    const wall = document.querySelector(".wall"), title = wall.querySelector(".emboss");
+    let tx = .82, ty = .08, lx = tx, ly = ty, lastMove = -1e9, t0 = performance.now();
+    const fine = matchMedia("(pointer: fine)").matches;
+    if (fine) wall.addEventListener("pointermove", e => {
+      const r = wall.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; lastMove = performance.now();
+    });
+
+    let prev = performance.now(), visible = true;
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(document.querySelector(".hero"));
+
+    const tick = (now) => {
+      prev = now;
+      if (visible) {
+        if (now - lastMove > 3500) {           // idle: the light drifts slowly
+          const k = (now - t0) / 1000;
+          tx = .55 + .32 * Math.sin(k * .23); ty = .18 + .14 * Math.sin(k * .31 + 1);
+        }
+        lx += (tx - lx) * .06; ly += (ty - ly) * .06;
+        const r = wall.getBoundingClientRect(), b = title.getBoundingClientRect();
+        const cx = (b.left + b.width / 2 - r.left) / r.width, cy = (b.top + b.height / 2 - r.top) / r.height;
+        const sx = Math.max(-1.6, Math.min(1.6, (cx - lx) * 3)), sy = Math.max(.4, Math.min(1.6, (cy - ly) * 2.4));
+        wall.style.setProperty("--lx", (lx * 100).toFixed(2) + "%");
+        wall.style.setProperty("--ly", (ly * 100).toFixed(2) + "%");
+        wall.style.setProperty("--sx", sx.toFixed(3));
+        wall.style.setProperty("--sy", sy.toFixed(3));
       }
-      apply();
-      if (mq.addEventListener) mq.addEventListener("change", apply);
-    })();
-  </script>
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+}
+</script>
 </body>
 </html>

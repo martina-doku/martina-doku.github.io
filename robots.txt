@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://martinadoku.github.io/sitemap.xml
+Sitemap: https://martina-doku.github.io/sitemap.xml

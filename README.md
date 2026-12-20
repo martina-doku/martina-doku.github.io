@@ -23,3 +23,12 @@ Papers under review are deliberately left out of the page.
 
 Keep this version on a separate branch (for example `redesign`) or only on your computer.
 GitHub Pages publishes only the `main` branch, so the live site stays unchanged until you merge.
+
+## Analytics (Umami, no cookies)
+
+The tracker is in the `<head>` of `index.html` (search for `ANALYTICS`). The Website ID is already set; to change it, edit `data-website-id`
+It only counts visits on martina-doku.github.io.
+Events recorded automatically: `nav-click`, `outbound-click`, `email-click`, `cv-download`
+(each with label, url and section), `section-view`, `scroll-depth` and `hero-light-interaction`.
+To stop counting your own visits, open the live site and run in the browser console:
+`localStorage.setItem('umami.disabled', 1)` (once per browser/device).

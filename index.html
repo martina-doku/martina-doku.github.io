@@ -15,6 +15,8 @@
 <meta property="og:image" content="https://martina-doku.github.io/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- ANALYTICS (Umami, cookieless). Only counts visits on martina-doku.github.io -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8e8a25d9-96da-436e-b240-ef20946dda2f" data-domains="martina-doku.github.io"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -428,7 +430,7 @@ h1,h2,.cv .col > h3,.mark,.emboss{font-family:"Tenor Sans","Archivo",system-ui,s
 <footer class="foot">
   <div class="wrap">
     <span class="emboss" aria-hidden="true">Martina Doku</span>
-    <span>Sendai, Japan. Last updated December 2026</span>
+    <span>Sendai, Japan. Last updated December 2026. Visits are counted anonymously, without cookies.</span>
   </div>
 </footer>
 
@@ -494,6 +496,52 @@ h1,h2,.cv .col > h3,.mark,.emboss{font-family:"Tenor Sans","Archivo",system-ui,s
     };
     requestAnimationFrame(tick);
   }
+}
+</script>
+<script>
+/* Analytics events (Umami). Nothing here stores data on the visitor's device. */
+{
+  const send = (name, data) => {
+    if (window.umami && umami.track) umami.track(name, data);
+    else (window.__q = window.__q || []).push([name, data]);
+  };
+  addEventListener("load", () => setTimeout(() => {
+    if (window.umami && window.__q) window.__q.splice(0).forEach(([n, d]) => umami.track(n, d));
+  }, 1500));
+
+  /* every link: what was clicked, where it goes, and in which section */
+  document.querySelectorAll("a[href]").forEach(a => {
+    const href = a.getAttribute("href");
+    let kind = "outbound-click";
+    if (href.startsWith("#")) kind = "nav-click";
+    else if (href.startsWith("mailto:")) kind = "email-click";
+    else if (href.endsWith(".pdf") && !/^https?:/.test(href)) kind = "cv-download";
+    const sec = a.closest("section, header, footer");
+    a.dataset.umamiEvent = kind;
+    const item = a.closest("article"), title = item && item.querySelector("h3");
+    const text = (a.textContent || "").trim().replace(/\s+/g, " ");
+    a.dataset.umamiEventLabel = ((title ? title.textContent.trim().slice(0, 50) + " / " : "") + text).slice(0, 100);
+    a.dataset.umamiEventUrl = href.slice(0, 200);
+    a.dataset.umamiEventSection = (sec && (sec.id || sec.className.split(" ")[0])) || "page";
+  });
+
+  /* which sections people actually reach */
+  const seen = new Set();
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !seen.has(e.target.id)) { seen.add(e.target.id); send("section-view", { section: e.target.id }); }
+  }), { threshold: .35 });
+  document.querySelectorAll("section[id]").forEach(s => io.observe(s));
+
+  /* how far down the page they scroll */
+  const marks = [25, 50, 75, 100], hit = new Set();
+  addEventListener("scroll", () => {
+    const h = document.documentElement, pct = (h.scrollTop + innerHeight) / h.scrollHeight * 100;
+    marks.forEach(m => { if (pct >= m - 1 && !hit.has(m)) { hit.add(m); send("scroll-depth", { percent: String(m) }); } });
+  }, { passive: true });
+
+  /* whether they play with the light on the steel wall */
+  const wall = document.querySelector(".wall");
+  if (wall) wall.addEventListener("pointermove", () => send("hero-light-interaction"), { once: true });
 }
 </script>
 </body>
